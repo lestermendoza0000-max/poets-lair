@@ -8,6 +8,17 @@
   status = 200
 
 [[redirects]]
+  from = "/u/:username"
+  to = "/.netlify/functions/profile/:username"
+  status = 200
+
+[[redirects]]
+  from = "/@:username"
+  to = "/.netlify/functions/profile/@:username"
+  status = 200
+
+[[redirects]]
   from = "/sitemap.xml"
   to = "/.netlify/functions/sitemap"
   status = 200
+  force = true
