@@ -3,8 +3,8 @@ const SUPABASE_KEY = 'sb_publishable_p3c_GzPu3Yuyq5hqomN6mQ_8R-GPTEO';
 const SITE = 'https://poetslair.netlify.app';
 const esc = (s='') => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 exports.handler = async (event) => {
-  const id = (event.path || '').split('/').filter(Boolean).pop();
-  if (!id || !/^[0-9a-f-]{20,}$/i.test(id)) return {statusCode:404,headers:{'Content-Type':'text/html; charset=utf-8'},body:'<h1>Poem not found</h1>'};
+  const id = decodeURIComponent((event.path || '').split('/').filter(Boolean).pop() || '');
+  if (!id || !/^[a-z0-9-]{1,100}$/i.test(id)) return {statusCode:404,headers:{'Content-Type':'text/html; charset=utf-8'},body:'<h1>Poem not found</h1>'};
   try {
     const url = `${SUPABASE_URL}/rest/v1/poems?select=id,slug,title,author_name,language,classification,body,tags,created_at&${/^[0-9a-f-]{36}$/i.test(id)?'id':'slug'}=eq.${encodeURIComponent(id)}&is_deleted=eq.false`.replace('& id=','&id=');
     const response = await fetch(url,{headers:{apikey:SUPABASE_KEY,Authorization:`Bearer ${SUPABASE_KEY}`}});
